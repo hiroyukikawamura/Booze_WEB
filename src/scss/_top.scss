@@ -1,0 +1,674 @@
+@charset "UTF-8";
+@import "./_define.scss";
+/*  --------------------------------------------------------------------------------
+  _top.scss
+--------------------------------------------------------------------------------  */
+.section {
+  padding: 7rem 1rem;
+  
+  @include mq("max768") {
+    padding: 4rem 1rem;
+  }
+
+  &__ttl {
+    font-family: $font-english;
+    font-weight: 700;
+    font-size: 4rem;
+    text-align: center;
+    letter-spacing: 0.02em;
+    margin-bottom: 2rem;
+    color: $color-main;
+    
+    @include mq("max768") {
+      font-size: 2rem;
+    }
+  }
+
+  // 各セクションの背景色設定
+  &--about {
+    background: #fff;
+    
+    @include mq("max768") {
+      padding: 3rem 1rem;
+    }
+    
+    .about-content {
+      display: flex;
+      gap: 9rem;
+      align-items: center;
+      
+      @include mq("max768") {
+        flex-direction: column;
+        gap: 2rem;
+      }
+    }
+    
+    .about-text {
+      text-align: left;
+      
+      .about-subtitle {
+        font-family: $font-english;
+        font-size: 4rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        color: $color-main;
+        margin-bottom: 1rem;
+        line-height: 1.2;
+        text-align: left;
+        
+        @include mq("max768") {
+          font-size: 2.5rem;
+        }
+      }
+      
+      .about-catchphrase {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: $color-main;
+        margin-bottom: 2rem;
+        line-height: 1.4;
+        text-align: left;
+        
+        @include mq("max768") {
+          font-size: 1.3rem;
+        }
+      }
+      
+      p {
+        font-size: 1rem;
+        line-height: 1.7;
+        color: $color-text;
+        margin-bottom: 1.5rem;
+        font-weight: normal;
+        
+        @include mq("max768") {
+          font-size: 1rem;
+          line-height: 1.6;
+        }
+      }
+    }
+    
+    .about-image {
+      text-align: center;
+      width: 20%;
+      @include mq("max768") {
+        width: 50%;
+      }
+      
+      img {
+        width: 100%;
+        height: auto;
+      }
+    }
+  }
+
+  &--music {
+    background: #f5f5f5;
+    color: $color-main;
+    
+    @include mq("max768") {
+      padding: 3rem 1rem;
+    }
+    
+    .section__ttl {
+      color: $color-main;
+    }
+    
+    .music-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-top: 2rem;
+      
+      @include mq("max768") {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+    
+    .music-column {
+      background: #fff;
+      padding: 1rem;
+      
+      .music-subtitle {
+        font-family: $font-english;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: $color-main;
+        margin-bottom: 1.5rem;
+        text-transform: uppercase;
+        letter-spacing: -0.02em;
+        
+        @include mq("max768") {
+          font-size: 1.25rem;
+        }
+      }
+      
+      .music-embed,
+      .video-embed {
+        margin-bottom: 1rem;
+      }
+      
+      .music-links {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.5rem;
+        justify-content: center;
+        
+        .music-link {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          padding: 0.75rem 1.5rem;
+          background: #fff;
+          color: $color-main;
+          text-decoration: none;
+          font-family: $font-english;
+          font-weight: 700;
+          font-size: 0.9rem;
+          text-transform: uppercase;
+          letter-spacing: 0.02em;
+          border: 2px solid #e0e0e0;
+          transition: all 0.3s ease;
+          
+          &:hover {
+            background: $color-accent;
+            color: #fff;
+            border-color: $color-accent;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(217, 122, 29, 0.3);
+          }
+          
+          svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+          }
+          
+          @include mq("max768") {
+            padding: 0.625rem 1.25rem;
+            font-size: 0.8rem;
+          }
+        }
+      }
+      
+      .video-info {
+        .video-title {
+          font-family: $font-english;
+          font-size: 1.5rem;
+          font-weight: 700;
+          color: $color-main;
+          margin-bottom: 0.5rem;
+          letter-spacing: -0.02em;
+          
+          @include mq("max768") {
+            font-size: 1.25rem;
+          }
+        }
+        
+        .video-description {
+          color: $color-text;
+          font-size: 1rem;
+          line-height: 1.6;
+          margin-bottom: 1rem;
+        }
+        
+        .video-stats {
+          display: flex;
+          gap: 1.5rem;
+          
+          .views,
+          .likes {
+            color: $color-text;
+            font-size: 0.9rem;
+            font-weight: 500;
+            
+            &::before {
+              margin-right: 0.5rem;
+            }
+          }
+          
+          .views::before {
+            content: "👁";
+          }
+          
+          .likes::before {
+            content: "👍";
+          }
+        }
+      }
+    }
+  }
+
+  &--live {
+    background: #000;
+    color: #fff;
+    
+    @include mq("max768") {
+      padding: 3rem 1rem;
+    }
+    
+    .section__ttl {
+      color: #fff;
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    
+    .live-card {
+      max-width: 600px;
+      margin: 0 auto;
+      border: 2px solid #fff;
+      background: #000;
+      padding: 2rem;
+      text-align: center;
+      
+      &__header {
+        margin-bottom: 1.5rem;
+      }
+      
+      &__label {
+        font-family: $font-english;
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: #fff;
+        text-transform: uppercase;
+        letter-spacing: -0.02em;
+      }
+      
+      &__content {
+        .live-card__title {
+          font-family: $font-english;
+          font-size: 2.5rem;
+          font-weight: 700;
+          color: #fff;
+          margin-bottom: 2rem;
+          text-transform: uppercase;
+          letter-spacing: -0.02em;
+          
+          @include mq("max768") {
+            font-size: 2rem;
+          }
+        }
+      }
+      
+      &__details {
+        margin-bottom: 2rem;
+        
+        .live-card__message {
+          color: #fff;
+          font-size: 1.2rem;
+          margin-bottom: 1rem;
+          font-weight: 500;
+          line-height: 1.6;
+          
+          @include mq("max768") {
+            font-size: 1.1rem;
+          }
+        }
+        
+        .live-card__submessage {
+          color: #ccc;
+          font-size: 1rem;
+          margin-bottom: 0;
+          font-weight: 400;
+          line-height: 1.5;
+          
+          @include mq("max768") {
+            font-size: 0.9rem;
+          }
+        }
+      }
+      
+      &__button {
+        background: $color-accent;
+        color: #fff;
+        border: none;
+        padding: 1rem 2rem;
+        font-family: $font-english;
+        font-size: 1.1rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: -0.02em;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        
+        &:hover {
+          background: darken($color-accent, 10%);
+        }
+        
+        @include mq("max768") {
+          padding: 0.8rem 1.5rem;
+          font-size: 1rem;
+        }
+      }
+    }
+  }
+
+  &--contact {
+    background: #000;
+    color: #fff;
+    text-align: center;
+    
+    @include mq("max768") {
+      padding: 3rem 1rem;
+    }
+    
+    .section__ttl {
+      color: #fff;
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      
+      @include mq("max768") {
+        font-size: 2rem;
+      }
+    }
+    
+    .contact-subtitle {
+      font-family: $font-english;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #fff;
+      margin-bottom: 2rem;
+      letter-spacing: 0.02em;
+      
+      @include mq("max768") {
+        font-size: 1.25rem;
+      }
+    }
+    
+    .contact-email {
+      font-size: 1.1rem;
+      color: #fff;
+      margin-bottom: 2rem;
+      
+      @include mq("max768") {
+        font-size: 1rem;
+      }
+    }
+    
+    .contact-actions {
+      margin-bottom: 3rem;
+      
+      .contact-button {
+        display: inline-block;
+        background: $color-accent;
+        color: #fff;
+        padding: 1rem 2.5rem;
+        font-family: $font-english;
+        font-weight: 700;
+        font-size: 1.1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border: 2px solid $color-accent;
+        
+        &:hover {
+          background: transparent;
+          color: $color-accent;
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(217, 122, 29, 0.3);
+        }
+        
+        @include mq("max768") {
+          padding: 0.875rem 2rem;
+          font-size: 1rem;
+        }
+      }
+    }
+    
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      
+      .social-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        background: #fff;
+        border-radius: 50%;
+        color: #000;
+        transition: all 0.3s ease;
+        
+        &:hover {
+          background: $color-accent;
+          color: #fff;
+          transform: translateY(-2px);
+        }
+        
+        svg {
+          width: 24px;
+          height: 24px;
+        }
+      }
+    }
+  }
+
+  &--beer {
+    background: #f5f5f5;
+    text-align: center;
+    
+    @include mq("max768") {
+      padding: 3rem 1rem;
+    }
+    
+    .beer-release-info {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: $color-main;
+      margin-bottom: 2rem;
+      text-align: center;
+      
+      @include mq("max768") {
+        font-size: 1rem;
+      }
+    }
+    
+    .beer-content {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+      
+      @include mq("max768") {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 0 1rem;
+      }
+    }
+    
+    .beer-image {
+      text-align: center;
+      
+      img {
+        max-width: 500px;
+        width: 100%;
+        height: auto;
+        margin: 0 auto;
+        display: block;
+        
+        @include mq("max768") {
+          max-width: 200px;
+        }
+      }
+    }
+    
+    .beer-details {
+      background: #fff;
+      padding: 2rem;
+      
+      .beer-name {
+        font-family: $font-english;
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: $color-main;
+        margin-bottom: 2rem;
+        text-transform: uppercase;
+        letter-spacing: -0.02em;
+        
+        @include mq("max768") {
+          font-size: 2rem;
+        }
+      }
+      
+      .beer-specs {
+        .spec-item {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 1rem 0;
+          border-bottom: 1px solid #e0e0e0;
+          
+          &:last-child {
+            border-bottom: none;
+          }
+          
+          .spec-label {
+            font-family: $font-english;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: $color-main;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            
+            @include mq("max768") {
+              font-size: 1rem;
+            }
+          }
+          
+          .spec-value {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: $color-text;
+            
+            @include mq("max768") {
+              font-size: 1rem;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &--contact {
+    background: #000;
+    color: #fff;
+    border-bottom: 1px solid #333;
+    
+    .section__ttl {
+      color: #fff;
+    }
+    
+    a {
+      color: #fff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.3s ease;
+      
+      &:hover {
+        color: $color-accent;
+      }
+    }
+  }
+}
+
+// ライブ情報のスタイル
+.liveList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.liveItem {
+  background: #fafafa;
+  border: 1px solid #ddd;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+
+  time {
+    display: block;
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: $color-accent;
+  }
+
+  &__band {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+
+  &__place,
+  &__genre,
+  &__note {
+    font-size: 0.95rem;
+    margin: 0.25rem 0;
+  }
+}
+
+.container {
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.embedGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  @include mq("min769") {
+    grid-template-columns: 1fr 1fr;
+  }
+  .embed {
+    width: 100%;
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.5rem;
+  background: $color-accent;
+  color: #fff;
+  text-decoration: none;
+  font-family: $font-english;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.3s ease;
+  border: 2px solid $color-accent;
+  min-width: 150px;
+
+  &:hover {
+    background: transparent;
+    color: $color-accent;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(217, 122, 29, 0.4);
+  }
+
+  &.btn--outline {
+    background: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+
+    &:hover {
+      background: #fff;
+      color: $color-main;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
+    }
+  }
+
+  svg {
+    flex-shrink: 0;
+  }
+}

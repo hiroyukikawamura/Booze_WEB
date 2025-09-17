@@ -1,0 +1,48 @@
+@use "sass:map";
+@use "sass:math";
+
+$mq-breakpoints: (
+  "min429": "min-width: 429px",
+  "max428": "max-width: 428px",
+  "min769": "min-width: 769px",
+  "max768": "max-width: 768px",
+  "min835": "min-width: 835px",
+  "max834": "max-width: 834px",
+  "min1025": "min-width: 1025px",
+  "max1024": "max-width: 1024px",
+  "min1281": "min-width: 1281px",
+  "max1280": "max-width: 1280px",
+  "min1321": "min-width: 1321px",
+  "max1320": "max-width: 1320px",
+  "min1921": "min-width: 1921px",
+  "max1920": "max-width: 1920px",
+);
+
+// 色
+$color-main: #222;
+$color-accent: #d97a1d; // アンバー系
+$color-bg: #fff;
+$color-text: #333;
+
+// フォント
+$eb-garamond: "EB Garamond", serif;
+$zen-kaku: "Zen Kaku Gothic New", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+$zen-old-mincho: "Zen Old Mincho", "Hiragino Mincho ProN", serif;
+$font-main: "Source Han Sans", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+$font-english: "Bebas Neue", "Arial Black", "Arial", sans-serif;
+
+// メディアクエリ用ミックスイン（デフォルトはSP想定）
+@mixin mq($breakpoint: "max768") {
+  @media screen and (#{map.get($mq-breakpoints, $breakpoint)}) {
+    @content;
+  }
+}
+
+// ビューポート換算ユーティリティ
+@function get_vw($px, $viewport: 428) {
+  @return math.div($px, $viewport) * 100vw;
+}
+
+@function get_vw_pc($px, $viewport: 1280) {
+  @return math.div($px, $viewport) * 100vw;
+}
