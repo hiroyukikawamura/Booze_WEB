@@ -259,7 +259,7 @@
       margin: 0 auto;
       border: 2px solid #fff;
       background: #000;
-      padding: 2rem;
+      padding: 1rem;
       text-align: center;
       
       &__header {
@@ -283,10 +283,24 @@
           color: #fff;
           margin-bottom: 2rem;
           text-transform: uppercase;
-          letter-spacing: -0.02em;
+          letter-spacing: 0;
           
           @include mq("max768") {
             font-size: 2rem;
+            margin-bottom: 1rem;
+          }
+        }
+        
+        .live-card__tagline {
+          color: #fff;
+          font-size: 1.3rem;
+          margin-bottom: 1.2rem;
+          font-weight: 400;
+          text-align: center;
+          letter-spacing: 0.05em;
+          
+          @include mq("max768") {
+            font-size: 1.1rem;
           }
         }
       }
@@ -315,6 +329,111 @@
           
           @include mq("max768") {
             font-size: 0.9rem;
+          }
+        }
+        
+        .live-card__info {
+          margin-bottom: 0.8rem;
+          padding-bottom: 0.8rem;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+          text-align: center;
+        }
+        
+        .live-card__date {
+          font-family: $font-english;
+          font-size: 2rem;
+          font-weight: 700;
+          color: #fff;
+          margin-bottom: 0.3rem;
+          letter-spacing: 0.05em;
+          
+          @include mq("max768") {
+            font-size: 1.6rem;
+          }
+        }
+        
+        .live-card__venue {
+          font-family: $font-english;
+          font-size: 1.8rem;
+          font-weight: 700;
+          color: $color-accent;
+          margin-top: -0.2rem;
+          margin-bottom: 0;
+          letter-spacing: 0.05em;
+          
+          @include mq("max768") {
+            font-size: 1.4rem;
+          }
+        }
+        
+        .live-card__acts {
+          margin-bottom: 0.8rem;
+          padding-bottom: 0.8rem;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+          text-align: center;
+          
+          &-title {
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.1em;
+          }
+        }
+        
+        .live-card__act {
+          color: #fff;
+          font-size: 1.1rem;
+          font-weight: 700;
+          margin-bottom: 0.3rem;
+          letter-spacing: 0.05em;
+          
+          &:last-child {
+            margin-bottom: 0;
+          }
+          
+          @include mq("max768") {
+            font-size: 1rem;
+          }
+        }
+        
+        .live-card__schedule {
+          margin-bottom: 0.8rem;
+          text-align: center;
+        }
+        
+        .live-card__time {
+          color: #fff;
+          font-size: 1.1rem;
+          font-weight: 500;
+          letter-spacing: 0.05em;
+          margin-bottom: 0.5rem;
+          
+          @include mq("max768") {
+            font-size: 1rem;
+          }
+        }
+        
+        .live-card__ticket-price {
+          color: #fff;
+          font-size: 1.1rem;
+          font-weight: 600;
+          margin-bottom: 0.5rem;
+          letter-spacing: 0.02em;
+          
+          @include mq("max768") {
+            font-size: 1rem;
+          }
+        }
+        
+        .live-card__ticket-info {
+          color: #ccc;
+          font-size: 0.9rem;
+          font-weight: 400;
+          letter-spacing: 0.02em;
+          
+          @include mq("max768") {
+            font-size: 0.85rem;
           }
         }
       }

@@ -29,6 +29,15 @@ a {
   text-decoration: none;
 }
 
+// Utility Classes
+.sp-only {
+  display: none;
+  
+  @include mq("max768") {
+    display: inline;
+  }
+}
+
 // 英語のデフォルトフォント設定
 [lang="en"],
 .english,
