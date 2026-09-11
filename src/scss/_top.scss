@@ -364,6 +364,16 @@
           @include mq("max768") {
             font-size: 1.4rem;
           }
+
+          a {
+            color: inherit;
+            text-decoration: underline;
+            text-underline-offset: 0.12em;
+
+            &:hover {
+              opacity: 0.85;
+            }
+          }
         }
         
         .live-card__acts {
@@ -438,7 +448,16 @@
         }
       }
       
+      &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        justify-content: center;
+        margin-top: 0.5rem;
+      }
+      
       &__button {
+        display: inline-block;
         background: $color-accent;
         color: #fff;
         border: none;
@@ -448,11 +467,23 @@
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: -0.02em;
+        text-decoration: none;
         cursor: pointer;
-        transition: background-color 0.3s ease;
+        transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
         
         &:hover {
           background: darken($color-accent, 10%);
+        }
+
+        &--ghost {
+          background: transparent;
+          color: #fff;
+          border: 1px solid rgba(255, 255, 255, 0.45);
+
+          &:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: #fff;
+          }
         }
         
         @include mq("max768") {

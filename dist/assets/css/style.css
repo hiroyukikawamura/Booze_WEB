@@ -1767,6 +1767,14 @@ h1, h2, h3, h4, h5, h6 {
   margin-bottom: 0;
   letter-spacing: 0.05em;
 }
+.section--live .live-card__details .live-card__venue a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+.section--live .live-card__details .live-card__venue a:hover {
+  opacity: 0.85;
+}
 @media screen and (max-width: 768px) {
   .section--live .live-card__details .live-card__venue {
     font-size: 1.4rem;
@@ -1839,7 +1847,15 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 0.85rem;
   }
 }
+.section--live .live-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
 .section--live .live-card__button {
+  display: inline-block;
   background: #d97a1d;
   color: #fff;
   border: none;
@@ -1849,12 +1865,22 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: -0.02em;
+  text-decoration: none;
   cursor: pointer;
-  -webkit-transition: background-color 0.3s ease;
-  transition: background-color 0.3s ease;
+  -webkit-transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 .section--live .live-card__button:hover {
   background: rgb(172.012195122, 96.7073170732, 22.987804878);
+}
+.section--live .live-card__button--ghost {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+.section--live .live-card__button--ghost:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: #fff;
 }
 @media screen and (max-width: 768px) {
   .section--live .live-card__button {
